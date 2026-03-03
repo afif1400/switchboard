@@ -1,0 +1,41 @@
+version: 1
+activeProfile: stable
+
+paths:
+  profilesDir: "./profiles"
+  stateDir: "~/.switchboard"
+
+profiles:
+  stable:
+    files:
+      - from: ".claude/settings.json"
+        to: "~/.claude/settings.json"
+      - from: ".mcp.json"
+        to: "~/.mcp.json"
+    env:
+      required:
+        - OPENAI_API_KEY
+        - ANTHROPIC_API_KEY
+    mcp:
+      servers:
+        - name: "local-tools"
+          type: "sse"
+          url: "http://127.0.0.1:9000/sse"
+        - name: "git-tools"
+          type: "stdio"
+          command: "node"
+          args: ["./mcp-servers/git-server.js"]
+
+  exp:
+    files:
+      - from: ".claude/settings.json"
+        to: "~/.claude/settings.json"
+      - from: ".mcp.json"
+        to: "~/.mcp.json"
+    env:
+      required: [OPENAI_API_KEY]
+    mcp:
+      servers:
+        - name: "local-tools"
+          type: "sse"
+          url: "http://127.0.0.1:9001/sse"
